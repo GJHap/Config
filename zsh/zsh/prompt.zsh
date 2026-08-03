@@ -7,11 +7,11 @@ function get_catppuccin_color() {
 }
 
 function directory_prompt() {
-   generate_prompt $1 $2 $3 " %4~ "
+   generate_prompt "$1" "$2" "$3" " %4~ "
 }
 
 function end_prompt {
-   generate_prompt $1 $2 $3 ""
+   generate_prompt "$1" "$2" "$3" ""
 }
 
 function generate_prompt() {
@@ -21,9 +21,7 @@ function generate_prompt() {
    local text=$4
    local symbol_prompt="%F{$prev_bg}%K{$current_bg}%k%f"
    local text_prompt="%F{$current_fg}%K{$current_bg}$text%k%f"
-   local p=$(printf '%s%s' $symbol_prompt $text_prompt)
-
-   reply=($p $current_bg)
+   reply=("${symbol_prompt}${text_prompt}" "$current_bg")
 }
 
 function git_prompt() {
@@ -31,31 +29,35 @@ function git_prompt() {
       local text=""
       local branch="$(git branch --show-current)"
       if [[ -n "$branch" ]]; then
-         text=$(echo "  $branch ")
+         text="  $branch "
       fi
 
-      generate_prompt $1 $2 $3 $text
+      generate_prompt "$1" "$2" "$3" "$text"
    else
-      reply=("\0" $1)
+      reply=("\0" "$1")
    fi
 }
 
-function vi_mode {
-  local fg="$1"
-  echo "%F{$fg}${ZVM_MODE:u}%f"
-}
-
 function prompt() {
-   local flavor=$(get_catppuccin_flavor)
-   local v=$(vi_mode "$(get_catppuccin_color peach $flavor)")
+   local flavor="mocha"
+   [[ -f "$CATPPUCCIN_FLAVOR_FILE" ]] && flavor="$(<"$CATPPUCCIN_FLAVOR_FILE")"
 
-   directory_prompt "$(get_catppuccin_color base $flavor)" "$(get_catppuccin_color mauve $flavor)" "$(get_catppuccin_color base $flavor)"
+   local -A c
+   local name var
+   for name in base mauve sky peach; do
+      var="CATPPUCCIN_${(U)flavor}_${(U)name}"
+      c[$name]="${(P)var}"
+   done
+
+   local v="%F{$c[peach]}${ZVM_MODE:u}%f"
+
+   directory_prompt "$c[base]" "$c[mauve]" "$c[base]"
    local d=("${reply[@]}")
 
-   git_prompt $d[2] "$(get_catppuccin_color sky $flavor)" "$(get_catppuccin_color base $flavor)"
+   git_prompt "$d[2]" "$c[sky]" "$c[base]"
    local g=("${reply[@]}")
 
-   end_prompt $g[2] "$(get_catppuccin_color base $flavor)" "$(get_catppuccin_color base $flavor)"
+   end_prompt "$g[2]" "$c[base]" "$c[base]"
    local e=("${reply[@]}")
 
    echo "$v$d[1]$g[1]$e[1] "

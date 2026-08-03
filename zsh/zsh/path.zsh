@@ -1,1 +1,2 @@
-export PATH=~/.local/bin:$PATH
+typeset -U path PATH
+path=(~/.local/bin $path)

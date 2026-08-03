@@ -2,8 +2,11 @@ if [[ -f ~/zsh/pre.zsh ]]; then
   source ~/zsh/pre.zsh
 fi
 
-source ~/zsh/integrations/index.zsh
-source ~/zsh/plugin.zsh
+if [[ -t 1 ]] && command -v tmux &> /dev/null && [[ -z "$TMUX" ]]; then
+  tmux new-session -A -s main
+fi
+
+source ~/zsh/bootstrap.zsh
 source ~/zsh/global.zsh
 source ~/zsh/history.zsh
 source ~/zsh/path.zsh

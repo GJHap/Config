@@ -1,6 +1,7 @@
 HISTSIZE=50000
-HISTFILE=~/.zsh_history
+HISTFILE="${XDG_STATE_HOME:-$HOME/.local/state}/zsh/history"
 SAVEHIST=$HISTSIZE
+[[ -d "${HISTFILE:h}" ]] || mkdir -p "${HISTFILE:h}"
 setopt appendhistory
 setopt sharehistory
 setopt hist_ignore_space
