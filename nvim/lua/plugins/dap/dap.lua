@@ -43,7 +43,6 @@ end
 
 return {
    'mfussenegger/nvim-dap',
-   lazy = true,
    keys = {
       {
          '<F5>',
@@ -110,7 +109,4 @@ return {
    config = function()
       create_node_configuration()
    end,
-   dependencies = {
-      require('plugins.treesitter.treesitter'),
-   },
 }

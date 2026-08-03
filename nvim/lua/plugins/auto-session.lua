@@ -1,4 +1,6 @@
 return {
    'rmagatti/auto-session',
-   config = true,
+   opts = {
+      resolve_symlinks = true,
+   },
 }

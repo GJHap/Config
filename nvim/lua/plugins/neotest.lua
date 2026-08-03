@@ -1,6 +1,5 @@
 return {
    'nvim-neotest/neotest',
-   lazy = true,
    keys = {
       {
          '<Leader>tc',
@@ -53,7 +52,5 @@ return {
       'nvim-neotest/neotest-jest',
       'marilari88/neotest-vitest',
       'nvim-neotest/nvim-nio',
-      'nvim-lua/plenary.nvim',
-      require('plugins.treesitter.treesitter'),
    },
 }

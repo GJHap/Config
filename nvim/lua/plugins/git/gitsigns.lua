@@ -1,6 +1,5 @@
 return {
    'lewis6991/gitsigns.nvim',
-   lazy = true,
    event = 'BufReadPre',
    opts = {
       on_attach = function(bufnr)

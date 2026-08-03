@@ -1,6 +1,5 @@
 return {
    'rcarriga/nvim-dap-ui',
-   lazy = true,
    keys = {
       {
          '<Leader>du',

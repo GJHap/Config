@@ -23,16 +23,21 @@ vim.g.mapleader = ' '
 local nnoremap = require('util').nnoremap
 local vnoremap = require('util').vnoremap
 
-nnoremap('<Leader>|', ':vsplit <CR>', { desc = 'Split Column' })
-nnoremap('<Leader>-', ':split <CR>', { desc = 'Split Row' })
+nnoremap('<Leader>|', '<Cmd>vsplit<CR>', { desc = 'Split Column' })
+nnoremap('<Leader>-', '<Cmd>split<CR>', { desc = 'Split Row' })
 
 nnoremap('<Leader>cl', ':normal gcc<CR>', { desc = 'Comment Current Line' })
 vnoremap('<Leader>cl', ':normal gcc<CR>', { desc = 'Comment Range' })
 
-nnoremap('<Leader>hq', ':nohlsearch <CR>', { desc = 'Disable Search Highlight' })
+nnoremap('<Leader>hq', '<Cmd>nohlsearch<CR>', { desc = 'Disable Search Highlight' })
 
-nnoremap(']t', ':tabnext <CR>', { desc = 'Next Tab' })
-nnoremap('[t', ':tabprev <CR>', { desc = 'Previous Tab' })
+nnoremap(']t', '<Cmd>tabnext<CR>', { desc = 'Next Tab' })
+nnoremap('[t', '<Cmd>tabprev<CR>', { desc = 'Previous Tab' })
 
-nnoremap('<leader>crp', ':let @+ = expand("%:~:.") <CR>', { desc = 'Copy relative path to clipboard' })
-nnoremap('<leader>cap', ':let @+ = expand("%:p") <CR>', { desc = 'Copy absolute path to clipboard' })
+nnoremap('<Leader>crp', function()
+   vim.fn.setreg('+', vim.fn.expand('%:~:.'))
+end, { desc = 'Copy relative path to clipboard' })
+
+nnoremap('<Leader>cap', function()
+   vim.fn.setreg('+', vim.fn.expand('%:p'))
+end, { desc = 'Copy absolute path to clipboard' })
