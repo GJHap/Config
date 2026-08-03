@@ -22,13 +22,14 @@ func WorktreeCommand(repoPath string, links worktree.WorktreeLinks) *cobra.Comma
 
 func addCommand(repoPath string, links worktree.WorktreeLinks) *cobra.Command {
 	addCommand := &cobra.Command{
-		Use:  "add [string]",
-		Args: cobra.ExactArgs(1),
+		Use:  "add <worktreeName> <baseBranch>",
+		Args: cobra.ExactArgs(2),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			worktreeName := args[0]
+			baseBranch := args[1]
 			worktreePath := path.Join(repoPath, "..", worktreeName)
 
-			return worktree.Add(repoPath, worktreePath, links)
+			return worktree.Add(repoPath, worktreePath, baseBranch, links)
 		},
 	}
 

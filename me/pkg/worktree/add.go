@@ -4,10 +4,12 @@ import (
 	"os"
 	"os/exec"
 	"path"
+	"path/filepath"
 )
 
-func createGitWorktree(repoPath string, worktreePath string) error {
-	cmd := exec.Command("git", "worktree", "add", worktreePath)
+func createGitWorktree(repoPath string, worktreePath string, baseBranch string) error {
+	branchName := filepath.Base(worktreePath)
+	cmd := exec.Command("git", "worktree", "add", "-b", branchName, worktreePath, baseBranch)
 	cmd.Dir = repoPath
 
 	return cmd.Run()
@@ -32,8 +34,8 @@ func linkFiles(worktreePath string, links WorktreeLinks) error {
 	return nil
 }
 
-func Add(repoPath string, worktreePath string, links WorktreeLinks) error {
-	err := createGitWorktree(repoPath, worktreePath)
+func Add(repoPath string, worktreePath string, baseBranch string, links WorktreeLinks) error {
+	err := createGitWorktree(repoPath, worktreePath, baseBranch)
 	if err != nil {
 		return err
 	}
