@@ -13,6 +13,5 @@
     unzip
     yazi
     zip
-    zoxide
   ];
 }
