@@ -1,6 +1,11 @@
 return {
    'saghen/blink.cmp',
    version = '1.*',
+   init = function()
+      vim.lsp.config('*', {
+         capabilities = require('blink.cmp').get_lsp_capabilities(),
+      })
+   end,
    opts = {
       keymap = {
          preset = 'default',

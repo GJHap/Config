@@ -1,3 +1,10 @@
+vim.lsp.enable({
+   'gopls',
+   'lua_ls',
+   'nixd',
+   'ts_ls',
+})
+
 vim.diagnostic.config({
    virtual_text = false,
    signs = {
