@@ -21,5 +21,5 @@ return {
          desc = 'Toggle File Explorer',
       },
    },
-   dependencies = { 'echasnovski/mini.nvim' },
+   dependencies = { 'nvim-mini/mini.nvim' },
 }

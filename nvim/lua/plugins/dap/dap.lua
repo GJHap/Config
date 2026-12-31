@@ -1,26 +1,30 @@
 local create_node_configuration = function()
    local dap = require('dap')
 
-   dap.adapters.node2 = {
-      type = 'executable',
-      command = 'node-debug2-adapter',
+   dap.adapters['pwa-node'] = {
+      type = 'server',
+      host = 'localhost',
+      port = '${port}',
+      executable = {
+         command = 'js-debug',
+         args = { '${port}' },
+      },
    }
 
-   local node2 = {
-      type = 'node2',
+   local node = {
+      type = 'pwa-node',
       sourceMaps = true,
       skipFiles = { '<node_internals>/**', '**/node_modules/**' },
    }
-   local node_attach = vim.tbl_extend('error', node2, {
+   local node_attach = vim.tbl_extend('error', node, {
       name = 'Attach to process',
       request = 'attach',
       processId = require('dap.utils').pick_process,
    })
-   local node_launch = vim.tbl_extend('error', node2, {
+   local node_launch = vim.tbl_extend('error', node, {
       name = 'Launch',
       request = 'launch',
       cwd = '${workspaceFolder}',
-      protocol = 'inspector',
       console = 'integratedTerminal',
    })
 
@@ -35,7 +39,7 @@ local create_node_configuration = function()
       vim.tbl_extend('error', node_launch, {
          runtimeArgs = { '-r', 'ts-node/register' },
          runtimeExecutable = 'node',
-         args = { '--inspect', '${file}' },
+         program = '${file}',
       }),
       node_attach,
    }

@@ -11,7 +11,7 @@ return {
             if vim.wo.diff then
                vim.cmd.normal({ ']c', bang = true })
             else
-               gitsigns.next_hunk()
+               gitsigns.nav_hunk('next')
             end
          end, vim.tbl_extend('force', opts, { desc = 'Next Hunk' }))
 
@@ -19,7 +19,7 @@ return {
             if vim.wo.diff then
                vim.cmd.normal({ '[c', bang = true })
             else
-               gitsigns.prev_hunk()
+               gitsigns.nav_hunk('prev')
             end
          end, vim.tbl_extend('force', opts, { desc = 'Prev Hunk' }))
 

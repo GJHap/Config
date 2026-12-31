@@ -3,6 +3,6 @@ return {
    ft = 'markdown',
    dependencies = {
       require('plugins.treesitter.treesitter'),
-      'echasnovski/mini.nvim',
+      'nvim-mini/mini.nvim',
    },
 }

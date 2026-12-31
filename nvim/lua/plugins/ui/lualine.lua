@@ -121,7 +121,7 @@ return {
       setup()
    end,
    dependencies = {
-      'echasnovski/mini.nvim',
+      'nvim-mini/mini.nvim',
       require('plugins.catppuccin'),
    },
 }
