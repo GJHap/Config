@@ -2,7 +2,6 @@
 {
   imports = [
     ./packages.nix
-    ./wezterm.nix
+    ./ghostty.nix
   ];
 }
-

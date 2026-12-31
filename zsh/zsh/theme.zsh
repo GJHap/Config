@@ -9,8 +9,22 @@ get_catppuccin_flavor() {
 }
 
 reload_apps() {
+   reload_tmux
+   reload_nvim
+   reload_ghostty
+}
+
+reload_tmux() {
    tmux source-file ~/.config/tmux/tmux.conf 2>/dev/null
+}
+
+reload_nvim() {
    pkill -USR1 nvim 2>/dev/null
+}
+
+reload_ghostty() {
+   echo "theme = catppuccin $(< ~/.local/state/catppuccin-flavor)" > ~/.local/state/ghostty-theme
+   pkill -SIGUSR2 ghostty 2>/dev/null
 }
 
 toggle_theme() {

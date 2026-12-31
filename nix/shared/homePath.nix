@@ -2,5 +2,4 @@
 let
   username = import ./username.nix { };
 in
-if pkgs.stdenv.isDarwin then "/Users/${username}" else "/home/${username}"
-
+if pkgs.stdenv.hostPlatform.isDarwin then "/Users/${username}" else "/home/${username}"
